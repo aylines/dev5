@@ -1,0 +1,44 @@
+﻿
+@model WebMVC_ClientApi.Models.ProduitDto
+@{
+    ViewData["Title"] = "Modifier un produit";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">Modifier le produit</h2>
+
+    <form asp-action="Edit" method="post" class="card p-4 shadow-sm">
+
+        <div class="mb-3">
+            <label asp-for="Nom" class="form-label"></label>
+            <input asp-for="Nom" class="form-control" />
+            <span asp-validation-for="Nom" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Prix" class="form-label"></label>
+            <input asp-for="Prix" class="form-control" />
+            <!--<input asp-for="Prix" class="form-control" type="text" />-->
+
+            <span asp-validation-for="Prix" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Stock" class="form-label"></label>
+            <input asp-for="Stock" class="form-control" />
+            <span asp-validation-for="Stock" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-warning w-100">Enregistrer</button>
+
+        <div class="mt-3">
+            <a asp-action="Index">Retour à la liste</a>
+        </div>
+
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

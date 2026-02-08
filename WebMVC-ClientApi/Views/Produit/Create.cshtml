@@ -1,0 +1,75 @@
+﻿@model WebMVC_ClientApi.Models.ProduitDto
+
+@{
+    ViewData["Title"] = "Créer un produit";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Créer un produit</h4>
+                </div>
+
+                <div class="card-body">
+
+                    <form asp-action="Create" method="post">
+
+                        <!-- Nom - version dangereuse -->
+                        <div class="mb-3">
+                            <label asp-for="Nom" class="form-label fw-bold"></label>
+@*                             <input asp-for="Nom" class="form-control" placeholder="Ex : Clavier mécanique" value="@Html.Raw(Model?.Nom)" />
+ *@
+                            <input type="text" name="Nom" class="form-control" placeholder="Ex : Clavier mécanique" value="@Html.Raw(Model?.Nom)" />
+                            <span asp-validation-for="Nom" class="text-danger"></span>
+                        </div>
+
+                        <!-- Prix - version dangereuse -->
+                        <div class="mb-3">
+                            <label asp-for="Prix" class="form-label fw-bold"></label>
+                            <input asp-for="Prix" class="form-control" type="text" value="@Html.Raw(Model?.Prix)" />
+
+                            <span asp-validation-for="Prix" class="text-danger"></span>
+                        </div>
+
+                        <!-- Stock - version dangereuse -->
+                        <div class="mb-3">
+                            <label asp-for="Stock" class="form-label fw-bold"></label>
+                            <input asp-for="Stock" class="form-control" type="number" min="0" value="@Html.Raw(Model?.Stock)" />
+                            <span asp-validation-for="Stock" class="text-danger"></span>
+                        </div>
+
+                        <!-- Erreurs globales - version DANGEREUSE -->
+                        @if (!ViewData.ModelState.IsValid && ViewData.ModelState[""] != null)
+                        {
+                            <div class="alert alert-danger">
+                                @Html.Raw(ViewData.ModelState[""].Errors.FirstOrDefault()?.ErrorMessage)
+                            </div>
+                        }
+
+                        <!-- Message de bienvenue fictif (exemple encore plus évident) -->
+                        <div class="alert alert-info mb-3">
+                            @Html.Raw("Bienvenue ! Vous pouvez utiliser du <strong>HTML</strong> dans le nom si vous voulez…")
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100">Créer</button>
+
+                        <div class="mt-3 text-center">
+                            <a asp-action="Index" class="text-decoration-none">Retour à la liste</a>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

@@ -1,0 +1,6 @@
+@WebApiF_HostAddress = http://localhost:5049
+
+GET {{WebApiF_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
